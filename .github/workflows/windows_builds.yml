@@ -1,0 +1,49 @@
+name: Windows builds
+on:
+  workflow_call:
+
+jobs:
+  build-windows:
+    runs-on: windows-2022
+    name: ${{ matrix.name }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Editor (target=editor)
+            artifact-name: windows-editor
+            cache-name: windows-editor
+            preset: windows-editor
+
+          - name: Template (target=template_release)
+            artifact-name: windows-release
+            cache-name: windows-release
+            preset: windows-release
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: recursive
+
+      - name: Install CMake (Windows)
+        uses: lukka/get-cmake@f5b8fbb4d77cec1acc5a5f9f0df4beffaf5d98d9 # v4.3.4
+
+      - name: Install Ninja (Windows)
+        shell: powershell
+        run: |
+          choco install ninja
+          choco install ccache
+          choco upgrade ccache ninja
+      # This forces the use of MSVC rather than GCC
+      - uses: TheMrMilchmann/setup-msvc-dev@368ef7d1ee4d1171b31d4a7f67f4d954f903f5a9 # v4.1.0
+        with:
+          arch: x64
+
+      - name: Build
+        uses: ./.github/actions/orchestrator-build
+        with:
+          artifact-name: ${{ matrix.artifact-name }}
+          cache-name: ${{ matrix.cache-name }}
+          preset-name: ${{ matrix.preset }}
