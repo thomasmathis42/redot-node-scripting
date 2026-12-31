@@ -46,25 +46,25 @@ jobs:
     needs: build-macos          # waits for BOTH matrix legs to finish
     steps:
       - name: Download demo (device)
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: ${{ github.event.repository.name }}-demo-ios-release
           path: demo-device
 
       - name: Download demo (simulator)
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: ${{ github.event.repository.name }}-demo-ios-simulator-release
           path: demo-sim
 
       - name: Download plugin (device)
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: ${{ github.event.repository.name }}-plugin-ios-release
           path: plugin-device
 
       - name: Download plugin (simulator)
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: ${{ github.event.repository.name }}-plugin-ios-simulator-release
           path: plugin-sim
