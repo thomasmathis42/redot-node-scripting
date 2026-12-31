@@ -14,7 +14,11 @@ no other name is available.
     Darryl Agee (Zomphie)
     Chris Cranford (Naros)
 
-## Lead Developers
+## Lead Developers - Redot
+
+    Thomas Mathis (thomasmathis42)
+
+## Lead Developers - Godot
 
     Chris Cranford (Naros)
 
